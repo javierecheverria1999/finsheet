@@ -58,15 +58,17 @@ def lock(file):
 
 
 def step(command, advice):
-    """Run one part of the setup. If it fails, show what it said before the advice."""
-    done = subprocess.run(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    """Run one part of the setup. If it fails, show what it said before the advice.
+
+    It runs in finsheet's own folder: some parts start Python again, which would load a json.py lying in the person's folder.
+    """
+    done = subprocess.run(command, cwd=ROOT / "bin", stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     if done.returncode:
         said = done.stdout.decode("utf-8", "replace").strip()
         sys.exit(f"{said}\n\nSetup failed at this step: {' '.join(command[2:4])} (code {done.returncode}). What it said is above.\n{advice}")
 
 
 def set_up(env):
-    # -I keeps Python from loading code out of the current folder, which holds someone's files.
     env.parent.mkdir(parents=True, exist_ok=True)
     with open(env.with_name(env.name + ".lock"), "w") as file:
         lock(file)
@@ -78,7 +80,7 @@ def set_up(env):
                 shutil.rmtree(env)
             step([sys.executable, "-Im", "venv", "--without-pip", str(env)], "Python could not make a private folder for its libraries.")
         python = [str(python_in(env) or sys.exit(f"Setup failed. There is no Python in {env}")), "-Im"]
-        if subprocess.run([*python, "pip", "--version"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
+        if subprocess.run([*python, "pip", "--version"], cwd=ROOT / "bin", stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
             step([*python, "ensurepip", "--default-pip"], "On Ubuntu or Debian, run: sudo apt install python3-venv\nThen try again.")
         step([*python, "pip", "install", "-q", "--disable-pip-version-check", "--only-binary", ":all:", "-r", str(LOCK)],
              "If this is about a connection: the first run needs the internet, to fetch two libraries from pypi.org.\n"

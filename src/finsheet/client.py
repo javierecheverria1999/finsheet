@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import http.client
 import json
+import os
 import subprocess
 import sys
 import time
@@ -12,6 +13,7 @@ from pathlib import Path
 from .tools import TOOLS, ToolError
 
 RESULTS = "results"
+ME = os.environ.get("FINSHEET_COMMAND", "finsheet")  # what the person types: ./finsheet in a clone
 
 
 def _info():
@@ -24,14 +26,14 @@ def _info():
 def _send(path, body, timeout=600):
     info = _info()
     if not info:
-        raise ToolError("The app is not running. Start it with: ./finsheet start FOLDER")
+        raise ToolError(f"The app is not running. Start it with: {ME} start FOLDER")
     try:
         c = http.client.HTTPConnection("127.0.0.1", info["port"], timeout=timeout)
         c.request("POST" if body is not None else "GET", path, None if body is None else json.dumps(body), {"X-Finsheet": info["key"]})
         r = c.getresponse()
         out = json.loads(r.read())
     except (OSError, ValueError, http.client.HTTPException):
-        raise ToolError("The app is not answering. Start it again with: ./finsheet start FOLDER") from None
+        raise ToolError(f"The app is not answering. Start it again with: {ME} start FOLDER") from None
     if r.status != 200:
         raise ToolError(out.get("error", "The app refused that"))
     return out
@@ -60,7 +62,9 @@ def start(folder, browser=True):
         (Path(RESULTS) / ".server.json").unlink(missing_ok=True)
         with open(Path(RESULTS) / "server.log", "w") as log:
             flags = {"creationflags": 0x00000008 | 0x00000200} if sys.platform == "win32" else {"start_new_session": True}
-            subprocess.Popen([sys.executable, "-m", "finsheet.app", str(folder), RESULTS], stdin=subprocess.DEVNULL, stdout=log, stderr=log, **flags)
+            # Not "-m": it would let Python load a json.py lying in the current folder, which holds someone's files.
+            run = "import sys; sys.path[:] = [p for p in sys.path if p]; from finsheet.app import run; run(*sys.argv[1:])"
+            subprocess.Popen([sys.executable, "-c", run, str(folder), RESULTS], stdin=subprocess.DEVNULL, stdout=log, stderr=log, **flags)
         for _ in range(150):
             if _info() and _alive():
                 break
@@ -106,7 +110,7 @@ def wait():
 def tool(name, values):
     fields = list(TOOLS[name][2]["properties"])
     if len(values) > len(fields):
-        raise ToolError(f"Too many values. Use: ./finsheet {name} {' '.join(x.upper() for x in fields)}. Put quotes around names with spaces")
+        raise ToolError(f"Too many values. Use: {ME} {name} {' '.join(x.upper() for x in fields)}. Put quotes around names with spaces")
     out = _send("/cli/tool", {"name": name, "args": dict(zip(fields, values))})
     if out["error"]:
         raise ToolError(out["text"])

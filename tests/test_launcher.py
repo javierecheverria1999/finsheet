@@ -9,9 +9,12 @@ import re
 import shutil
 import subprocess
 import sys
+from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 
 import pytest
+
+from finsheet.app import Server
 
 ROOT = Path(__file__).parent.parent
 WINDOWS = os.name == "nt"
@@ -41,7 +44,11 @@ def run(shell, line, cwd, env):
     # Files, not pipes: the app that "start" leaves running would keep a pipe open.
     with open(cwd / "out.txt", "wb") as out, open(cwd / "err.txt", "wb") as err:
         code = subprocess.run(command, cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=out, stderr=err, timeout=300).returncode
-    return code, (cwd / "out.txt").read_text("utf-8"), (cwd / "err.txt").read_text("utf-8", "replace")
+    said = (cwd / "err.txt").read_text("utf-8", "replace")
+    log = cwd / "results" / "server.log"
+    if code and log.exists():
+        said += "\nserver.log:\n" + log.read_text("utf-8", "replace")
+    return code, (cwd / "out.txt").read_text("utf-8"), said
 
 
 @pytest.fixture(scope="module")
@@ -109,6 +116,18 @@ def test_from_the_clone_with_the_example(shell, env, tmp_path):
     q = '"' if shell == "cmd" else "'"
     code, out, err = run(shell, f"{name} explore example -o {q}results/a report{q}", clone, env)
     assert code == 0 and (clone / "results" / "a report" / "report.html").exists(), out + err
+
+
+def test_a_failed_setup_says_why(tmp_path):
+    env = {**os.environ, "FINSHEET_HOME": str(tmp_path / "home"), "PIP_INDEX_URL": "http://127.0.0.1:9/", "PIP_RETRIES": "0"}
+    done = subprocess.run([sys.executable, str(ROOT / "bin" / "launch.py"), "decisions"], cwd=tmp_path, env=env, capture_output=True, text=True)
+    assert done.returncode and "No matching distribution" in done.stderr and "Setup failed at this step: pip install" in done.stderr
+    assert not (tmp_path / "home" / ".ready").exists()
+
+
+def test_the_page_starts_without_looking_up_the_name_of_the_computer(monkeypatch):
+    monkeypatch.setattr("socket.getfqdn", lambda *a: pytest.fail("this can take half a minute on a Mac"))
+    Server(("127.0.0.1", 0), BaseHTTPRequestHandler).server_close()
 
 
 def test_versions_agree():
