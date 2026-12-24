@@ -1,6 +1,7 @@
 """Write the workbooks' logic as a Python pipeline, and prove it gives Excel's numbers."""
 from __future__ import annotations
 
+import keyword
 import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
@@ -10,6 +11,7 @@ from .books import Folder, same
 from .findings import Handoff
 from .formula import a1, parse, to_python
 from .runtime import ExcelError, Run
+from .safe import check_pipeline, compile_formula
 
 
 @dataclass
@@ -87,8 +89,14 @@ def generate(folder: Folder, links: list[Handoff]):
     def name_for(text):
         base = re.sub(r"[^a-z0-9]+", "_", re.sub(r"\[.*?\]", lambda m: "_" + m[0][1:-1], text).lower()).strip("_")[:48] or "value"
         base = f"_{base}" if base[0].isdigit() else base
+        base = f"{base}_" if keyword.iskeyword(base) else base
         used[base] += 1
         return base if used[base] == 1 else f"{base}_{used[base]}"
+
+    def words(text):
+        """Text from a workbook, for a comment or a docstring: one line that cannot end either of them."""
+        text = "".join(ch if ch.isprintable() else " " for ch in text).replace("\\", "/").replace('"""', "'''")
+        return text + " " if text.endswith('"') else text
 
     if links:
         lines += ["", "# ---- figures that used to be copied by hand ----", ""]
@@ -97,24 +105,26 @@ def generate(folder: Folder, links: list[Handoff]):
         dr, dc = r2 - r, c2 - c
         lines += [f"@rule({s!r}, {n!r}, {(r, c, r + h.size - 1, c)})",
                   f"def copy_{name_for(f'{s2} to {s}')}(x, r, c):",
-                  f'    """{s} › {n} takes these from {s2} › {n2}."""',
+                  f'    """{words(f"{s} › {n} takes these from {s2} › {n2}.")}"""',
                   f"    return x({f'r{dr:+d}' if dr else 'r'}, {f'c{dc:+d}' if dc else 'c'}, {n2!r}, {s2!r})", "", ""]
     place = None
     for b in blocks:
         if (b.book, b.sheet) != place:
             place = (b.book, b.sheet)
-            lines += ["", f"# ---- {b.book} › {b.sheet} ----", ""]
+            lines += ["", f"# ---- {words(b.book)} › {words(b.sheet)} ----", ""]
         r1, c1, r2, c2 = b.area
-        doc = f"{b.name} = {b.words}".replace("\\", "/").replace('"""', "'''").replace("\n", " ")
-        doc = doc + " " if doc.endswith('"') else doc
+        doc = words(f"{b.name} = {b.words}")
         lines += [f"@rule({b.book!r}, {b.sheet!r}, {b.area}{', grows=True' if b.grows else ''})  # {a1(r1, c1)}"
                   + (f":{a1(r2, c2)}" if (r1, c1) != (r2, c2) else "") + (" and down" if b.grows else ""),
                   f"def {name_for(b.name)}(x, r, c):", f'    """{doc}"""', f"    return {b.source}", "", ""]
     lines += ['if __name__ == "__main__":', "    from finsheet.pipeline import main", "    main(__file__)", ""]
-    return "\n".join(lines), skipped
+    source = "\n".join(lines)
+    check_pipeline(source)
+    return source, skipped
 
 
 def load_rules(source, filename="pipeline.py"):
+    check_pipeline(source)
     runtime.RULES.clear()
     exec(compile(source, filename, "exec"), {"__name__": "finsheet_pipeline"})
     rules = list(runtime.RULES)
@@ -161,9 +171,7 @@ def _edit(folder, run, fix):
         _, s2, n2, r2, c2 = new
         run.logic[series, sheet, r, c] = lambda x, _r, _c: x(r2, c2, n2, s2)
     else:
-        src = to_python(parse(new), r, c)
-        env = dict(vars(runtime))
-        run.logic[series, sheet, r, c] = eval(f"lambda x, r, c: {src}", env)
+        run.logic[series, sheet, r, c] = compile_formula(to_python(parse(new), r, c))
 
 
 def impact(folder: Folder, rules, fixes):

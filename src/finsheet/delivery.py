@@ -18,11 +18,11 @@ from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import range_boundaries
 from openpyxl.worksheet.datavalidation import DataValidation
 
-from . import runtime
 from .books import Folder, same, split_name
 from .corrections import write_copies
 from .formula import a1
-from .runtime import ExcelError, Run
+from .runtime import ERRORS, ExcelError, Run
+from .safe import compile_formula
 from .tools import ToolError, show_figure, unknown_figures
 
 YELLOW = PatternFill("solid", fgColor="FFF2CC")
@@ -149,7 +149,6 @@ def _step(copies, step, note):
 def calculate(folder, original=None):
     """Work out every cell of a folder. Returns ({(file, sheet, r, c): value}, [cells that could not be worked out])."""
     values, unknown, compiled = {}, [], {}
-    env = dict(vars(runtime))
     for period in folder.periods:
         run, here = Run(folder.saved_sheets(period), []), []
         for series in folder.series:
@@ -170,7 +169,7 @@ def calculate(folder, original=None):
                             unknown.append((b.name, name, r, c))
                         continue
                     if src not in compiled:
-                        compiled[src] = eval(f"lambda x, r, c: {src}", env)
+                        compiled[src] = compile_formula(src)
                     run.logic[series, name, r, c] = compiled[src]
                 if count:
                     here.append((b, name, sh))
@@ -252,7 +251,7 @@ def deliver(ws, plan, out, known):
                     for r in range(r1, r2 + 1):
                         for c in range(c1, c2 + 1):
                             v, k = values.get((a, from_sheet, r, c)), (b, to.title, tr + r - r1, tc + c - c1)
-                            if (a, from_sheet, r, c) in unknown or isinstance(v, str) and v in runtime.ERRORS:
+                            if (a, from_sheet, r, c) in unknown or isinstance(v, str) and v in ERRORS:
                                 raise ToolError(f"{from_sheet}!{a1(r, c)} in {a} has no usable result to copy")
                             if v is not None and not same(v, values.get(k)):
                                 copies.write(b, to, *k[2:], str(v) if isinstance(v, str) else v, title if (r, c) == (r1, c1) else "")
@@ -267,7 +266,7 @@ def deliver(ws, plan, out, known):
             o = ws.folder.book(file)
             o = o.sheets.get(sheet) if o else None
             old = o.values.get((r, c)) if o else None
-            if isinstance(v, str) and v in runtime.ERRORS and not (isinstance(old, str) and old in runtime.ERRORS):
+            if isinstance(v, str) and v in ERRORS and not (isinstance(old, str) and old in ERRORS):
                 errors.append(f"{file} › {sheet}!{a1(r, c)} now shows {v}")
             if o is None:
                 continue

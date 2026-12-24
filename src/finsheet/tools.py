@@ -10,13 +10,13 @@ from functools import cached_property
 
 from openpyxl.utils import range_boundaries
 
-from . import runtime
 from .books import Folder
 from .connections import connections
 from .findings import WRONG, analyse
 from .formula import Unsupported, a1, parse, refs, to_python
 from .pipeline import generate, impact, load_rules, prove
 from .runtime import ExcelError, Run, clean
+from .safe import compile_formula
 
 MAX_CELLS = 400
 _CELL = re.compile(r"^(?P<file>.+?\.xls[xm])\s*(?:›|>|/|!)\s*(?P<rest>.+)$", re.I)
@@ -219,7 +219,7 @@ def calc(ws, file, sheet, formula):
             tree = parse(formula, b.names)
             if lost := [t[2] for t in refs(tree) if t[0] in {"ref", "range"} and t[2] and t[2].lower() not in names]:
                 raise ToolError(f"No sheet {lost[0]!r} in {b.name}. A formula can only use sheets of one file")
-            fn = eval(f"lambda x, r, c: {to_python(tree, *home[2:], b.series)}", dict(vars(runtime)))
+            fn = compile_formula(to_python(tree, *home[2:], b.series))
         except Unsupported as e:
             raise ToolError(f"Cannot calculate that: {e}") from None
         run = Run({(b.series, n): x.values for n, x in b.sheets.items()}, [])

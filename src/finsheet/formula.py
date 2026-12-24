@@ -231,8 +231,8 @@ def to_python(tree, row, col, book_name=lambda b: b):
         if name == "OFFSET" and 3 <= len(args) <= 5 and args[0][0] == "ref":
             line, column, fixed_r, fixed_c = args[0][3]
             rest = ", ".join(go(a) for a in args[1:])
-            place = where(args[0][1], args[0][2])
-            named = "".join(f", {k}={v}" for k, v in zip(("sheet", "book"), place.split(", ")[1:]))
+            book, sheet = args[0][1], args[0][2]
+            named = (f", sheet={sheet!r}" if sheet else "") + (f", book={book_name(book)!r}" if book else "")
             return f"x.offset({at(line, row, 'r', fixed_r)}, {at(column, col, 'c', fixed_c)}, {rest}{named})"
         name = {"RANK.EQ": "RANK", "STDEV.S": "STDEV", "VAR.S": "VAR", "STDEV.P": "STDEVP", "TRUNC": "ROUNDDOWN"}.get(name, name)
         if name not in runtime.FUNCTIONS:

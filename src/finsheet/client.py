@@ -12,6 +12,8 @@ from pathlib import Path
 from .tools import TOOLS, ToolError
 
 RESULTS = "results"
+# The current folder may hold someone's files, so Python must not load code from it.
+_SERVE = "import sys; sys.path[:] = [p for p in sys.path if p]; from finsheet.app import run; run(sys.argv[1], sys.argv[2])"
 
 
 def _info():
@@ -60,7 +62,7 @@ def start(folder, browser=True):
         (Path(RESULTS) / ".server.json").unlink(missing_ok=True)
         with open(Path(RESULTS) / "server.log", "w") as log:
             flags = {"creationflags": 0x00000008 | 0x00000200} if sys.platform == "win32" else {"start_new_session": True}
-            subprocess.Popen([sys.executable, "-m", "finsheet.app", str(folder), RESULTS], stdin=subprocess.DEVNULL, stdout=log, stderr=log, **flags)
+            subprocess.Popen([sys.executable, "-c", _SERVE, str(folder), RESULTS], stdin=subprocess.DEVNULL, stdout=log, stderr=log, **flags)
         for _ in range(150):
             if _info() and _alive():
                 break

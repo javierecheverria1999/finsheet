@@ -6,6 +6,8 @@ from html import escape as e
 from .findings import WRONG
 from .tools import _show
 
+HEAD = ("<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
+        "<meta http-equiv=Content-Security-Policy content=\"default-src 'none'; style-src 'unsafe-inline'\">")  # no scripts, no network
 CSS = """
 :root{--ink:#1d2523;--soft:#5b6764;--line:#dbe1df;--bg:#fbfcfb;--card:#fff;--accent:#0b6b57;--bad:#a8321f;--badbg:#fbeeeb}
 @media(prefers-color-scheme:dark){:root{--ink:#e6ebe9;--soft:#9aa7a3;--line:#33403c;--bg:#141a18;--card:#1b2321;--accent:#62c7ae;--bad:#f0917f;--badbg:#38211d}}
@@ -41,8 +43,8 @@ def _effect(ws, f, limit=6):
     last = rows[-1][0]
     top = [r for r in rows if r[0] == last and "ariance" not in r[2]] or [r for r in rows if r[0] == last]
     return (f"<details><summary>What changes if this is corrected ({len(rows)} calculated cells)</summary>"
-            + _table(["Figure", "Now", "Corrected"], [(e(f"{lab}, {p}") if p else e(lab), _show(round(a, 2) if isinstance(a, float) else a),
-                     _show(round(z, 2) if isinstance(z, float) else z)) for p, _, lab, a, z in top[-limit:]], (1, 2)) + "</details>")
+            + _table(["Figure", "Now", "Corrected"], [(e(f"{lab}, {p}") if p else e(lab), e(_show(round(a, 2) if isinstance(a, float) else a)),
+                     e(_show(round(z, 2) if isinstance(z, float) else z))) for p, _, lab, a, z in top[-limit:]], (1, 2)) + "</details>")
 
 
 def build(ws, plan=None, author=""):
@@ -50,8 +52,7 @@ def build(ws, plan=None, author=""):
     cells, matched, untranslated = (sum(getattr(p, k) for p in proof) for k in ("cells", "matched", "untranslated"))
     wrong = [x for x in ws.findings if x.kind in WRONG]
     rest = [x for x in ws.findings if x.kind not in WRONG]
-    out = [f"<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
-           f"<title>What your Excel files do</title><style>{CSS}</style></head><body><main>",
+    out = [f"{HEAD}<title>What your Excel files do</title><style>{CSS}</style></head><body><main>",
            "<h1>What your Excel files do, and what to fix</h1>",
            f"<p class=soft>{len(f.books)} files in {len(f.series)} reports. {cells:,} formulas read."
            f" {len(wrong)} problems that can make a figure wrong, {len(rest)} process issues.</p>"]
