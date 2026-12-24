@@ -40,8 +40,15 @@ jobs:
         run: |
           python -m pip install --only-binary ":all:" -r requirements.txt
       - run: python -m pip install pytest xlsxwriter
+      - name: DIAGNOSE
+        shell: bash
+        run: |
+          python -c "import socket,time; t=time.time(); print(socket.getfqdn('127.0.0.1'), time.time()-t)"
+          python -m venv --without-pip "$RUNNER_TEMP/finsheet é"
+          p=$(ls "$RUNNER_TEMP/finsheet é/"*/python* | head -1); "$p" -Im ensurepip --default-pip || true
+          "$p" -X utf8 -Im ensurepip --default-pip || true
       - name: Tests, and the launcher in every shell of this system
-        run: python -m pytest -q -rs
+        run: python -m pytest -q -rs --durations=10
         env:
           PYTHONPATH: src
           PYTHONUTF8: "1"
