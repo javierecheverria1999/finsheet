@@ -1,0 +1,77 @@
+{
+  "planted": [
+    {
+      "kind": "typed_over",
+      "cell": "staff_rota_2025-03.xlsx › Rota!H5",
+      "why": "one person's pay rate typed over"
+    },
+    {
+      "kind": "name_mismatch",
+      "cell": "Nordik Freight",
+      "why": "misspelled in the order tracker"
+    },
+    {
+      "kind": "not_in_list",
+      "cell": "Quickprint Signs",
+      "why": "supplier used but not on the list"
+    },
+    {
+      "kind": "short_total",
+      "cell": "costs_{p}.xlsx › By category!B12",
+      "why": "total leaves out Insurance"
+    },
+    {
+      "kind": "buried_number",
+      "cell": "costs › Ledger",
+      "why": "exchange rate 1.08 typed in every formula"
+    },
+    {
+      "kind": "manual_copy",
+      "cell": "management_report › Sales data",
+      "why": "pasted from sales"
+    },
+    {
+      "kind": "manual_copy",
+      "cell": "management_report › Cost data",
+      "why": "pasted from costs"
+    },
+    {
+      "kind": "stale_copy",
+      "cell": "management_report_2025-02.xlsx › Cost data!B6",
+      "why": "ledger corrected after pasting"
+    },
+    {
+      "kind": "typed_over",
+      "cell": "management_report_2025-03.xlsx › Report!B12",
+      "why": "marketing typed over"
+    },
+    {
+      "kind": "odd_formula",
+      "cell": "Report!D12",
+      "why": "marketing variance has the opposite sign"
+    },
+    {
+      "kind": "two_definitions",
+      "cell": "Net sales",
+      "why": "before refunds in sales, after refunds in the report"
+    },
+    {
+      "kind": "error_cell",
+      "cell": "management_report_2025-02.xlsx › Report!B21",
+      "why": "divides by zero new customers"
+    },
+    {
+      "kind": "unused_sheet",
+      "cell": "Old targets 2023",
+      "why": "nobody uses it"
+    }
+  ],
+  "march_marketing": {
+    "typed": 6500.0,
+    "real": 7708.609999999999
+  },
+  "march_operating_profit": {
+    "reported": 41919.037400000016,
+    "corrected": 40710.427400000015
+  }
+}

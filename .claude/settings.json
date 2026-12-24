@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "allow": ["Bash(./finsheet)", "Bash(./finsheet *)", "Edit(/results/**)"],
+    "deny": ["Edit(**/*.xlsx)", "Edit(**/*.xlsm)", "Edit(**/*.xls)"]
+  }
+}

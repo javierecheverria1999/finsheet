@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finsheet"
+version = "0.1.0"
+description = "AI agents that work out what a company's Excel files do, find what is wrong, and write a proven replacement."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["openpyxl>=3.1", "rapidfuzz>=3"]
+
+[project.optional-dependencies]
+claude = ["anthropic>=1.14"]
+dev = ["pytest", "xlsxwriter"]
+
+[project.scripts]
+finsheet = "finsheet.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+finsheet = ["data/*.json", "data/*.html"]

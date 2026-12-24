@@ -1,0 +1,57 @@
+{
+  "name": "default",
+  "accounts": [
+    {"id":"rev_product","name":"Product sales","group":"revenue","kind":"line","synonyms":["product sales","product revenue","sales of goods","merchandise sales","store sales","online sales","retail sales","wholesale sales","hardware revenue","food sales","beverage sales","venta de productos","ventas de mercancia"]},
+    {"id":"rev_subscription","name":"Subscription revenue","group":"revenue","kind":"line","synonyms":["subscription revenue","subscriptions","recurring revenue","saas revenue","license revenue","licence fees","membership revenue","ingresos por suscripcion","suscripciones"]},
+    {"id":"rev_services","name":"Services revenue","group":"revenue","kind":"line","synonyms":["services revenue","service revenue","professional services revenue","consulting revenue","implementation fees","project revenue","installation revenue","maintenance revenue","ingresos por servicios","servicios"]},
+    {"id":"rev_other","name":"Other revenue","group":"revenue","kind":"line","synonyms":["other revenue","other sales","miscellaneous revenue","commission revenue","advertising revenue","usage revenue","shipping revenue","otros ingresos operativos"]},
+    {"id":"rev_contra","name":"Refunds and discounts","group":"revenue","kind":"contra","synonyms":["refunds","returns","discounts","sales returns","returns and allowances","discounts and refunds","chargebacks","devoluciones","descuentos","devoluciones y descuentos"]},
+    {"id":"total_revenue","name":"Total revenue","group":"revenue","kind":"total","synonyms":["total revenue","revenue","net revenue","total sales","net sales","sales","turnover","total income","income","total net revenue","ingresos totales","total ingresos","ingresos","ventas netas","ventas"]},
+
+    {"id":"cogs_materials","name":"Materials and goods","group":"cogs","kind":"line","synonyms":["materials","raw materials","purchases","inventory purchases","cost of goods","product costs","packaging","food cost","beverage cost","merchandise","materia prima","materiales","compras"]},
+    {"id":"cogs_labor","name":"Direct labor","group":"cogs","kind":"line","synonyms":["direct labor","direct labour","production wages","production labor","customer support salaries","support staff","delivery team","subcontractors","mano de obra directa","mano de obra"]},
+    {"id":"cogs_hosting","name":"Hosting and infrastructure","group":"cogs","kind":"line","synonyms":["hosting","cloud hosting","hosting costs","aws","server costs","cloud infrastructure","infrastructure","servidores"]},
+    {"id":"cogs_shipping","name":"Freight and shipping","group":"cogs","kind":"line","synonyms":["freight","shipping","shipping costs","freight in","delivery costs","logistics","fulfillment","customs and duties","fletes","envios"]},
+    {"id":"cogs_payments","name":"Payment processing","group":"cogs","kind":"line","synonyms":["payment processing","payment processing fees","merchant fees","credit card fees","stripe fees","transaction fees","comisiones de pago","comisiones bancarias de cobro"]},
+    {"id":"cogs_other","name":"Other cost of sales","group":"cogs","kind":"line","synonyms":["other cogs","other cost of sales","other direct costs","factory overhead","manufacturing overhead","third party costs","otros costos directos"]},
+    {"id":"total_cogs","name":"Total cost of sales","group":"cogs","kind":"total","synonyms":["total cogs","cogs","cost of goods sold","cost of sales","cost of revenue","total cost of revenue","total cost of sales","total cost of goods sold","direct costs","total direct costs","costo de ventas","total costo de ventas","coste de ventas"]},
+    {"id":"gross_profit","name":"Gross profit","group":"profit","kind":"total","synonyms":["gross profit","gross margin","gross income","gross profit loss","utilidad bruta","margen bruto","beneficio bruto"]},
+
+    {"id":"opex_payroll","name":"Payroll and benefits","group":"opex","kind":"line","synonyms":["payroll","salaries","wages","salaries and wages","employee benefits","payroll taxes","staff costs","personnel","personnel costs","bonuses","health insurance","contractors","recruiting","sueldos","sueldos y salarios","nomina","prestaciones","cargas sociales"]},
+    {"id":"opex_sales_marketing","name":"Sales and marketing","group":"opex","kind":"line","synonyms":["sales and marketing","marketing","advertising","advertising and promotion","paid ads","google ads","events","trade shows","sales commissions","public relations","mercadotecnia","publicidad","ventas y marketing"]},
+    {"id":"opex_rnd","name":"Research and development","group":"opex","kind":"line","synonyms":["research and development","r and d","rd","product development","engineering","technology","investigacion y desarrollo"]},
+    {"id":"opex_software","name":"Software and IT","group":"opex","kind":"line","synonyms":["software","software subscriptions","software and tools","it expenses","computer and it","saas tools","licencias de software"]},
+    {"id":"opex_rent","name":"Rent and utilities","group":"opex","kind":"line","synonyms":["rent","office rent","rent and utilities","utilities","occupancy","lease expense","electricity","telephone and internet","renta","alquiler","servicios publicos","luz y agua"]},
+    {"id":"opex_professional","name":"Professional fees","group":"opex","kind":"line","synonyms":["professional fees","legal and professional fees","legal","legal fees","accounting","accounting fees","audit fees","consultants","consulting fees","honorarios","honorarios profesionales"]},
+    {"id":"opex_travel","name":"Travel and entertainment","group":"opex","kind":"line","synonyms":["travel","travel and entertainment","meals and entertainment","travel and meals","t and e","viajes","viaticos"]},
+    {"id":"opex_insurance","name":"Insurance","group":"opex","kind":"line","synonyms":["insurance","business insurance","liability insurance","seguros"]},
+    {"id":"opex_general_admin","name":"General and administrative","group":"opex","kind":"line","synonyms":["general and administrative","g and a","ga","administrative expenses","office expenses","office supplies","bank charges","bank fees","gastos administrativos","gastos de oficina"]},
+    {"id":"opex_other","name":"Other operating expenses","group":"opex","kind":"line","synonyms":["other operating expenses","other expenses","miscellaneous","miscellaneous expenses","repairs and maintenance","vehicle expenses","training","bad debt","otros gastos"]},
+    {"id":"total_opex","name":"Total operating expenses","group":"opex","kind":"total","synonyms":["total operating expenses","operating expenses","total opex","opex","total expenses","overheads","total overheads","total sg and a","gastos operativos","total gastos operativos","gastos de operacion","total gastos"]},
+
+    {"id":"ebitda","name":"EBITDA","group":"profit","kind":"total","synonyms":["ebitda","adjusted ebitda","operating profit before depreciation"]},
+    {"id":"dna","name":"Depreciation and amortization","group":"below","kind":"line","synonyms":["depreciation","amortization","depreciation and amortization","d and a","depreciacion","depreciacion y amortizacion"]},
+    {"id":"operating_income","name":"Operating income","group":"profit","kind":"total","synonyms":["operating income","operating profit","operating profit loss","ebit","net operating income","income from operations","utilidad de operacion","utilidad operativa","resultado operativo"]},
+    {"id":"interest_expense","name":"Interest expense","group":"below","kind":"line","synonyms":["interest expense","interest","loan interest","finance costs","interest paid","gastos financieros","intereses"]},
+    {"id":"other_income","name":"Other income","group":"below","kind":"income","synonyms":["other income","interest income","grant income","gain on sale of assets","other non operating income","otros ingresos","productos financieros"]},
+    {"id":"pretax_income","name":"Income before tax","group":"profit","kind":"total","synonyms":["income before tax","profit before tax","pre tax income","earnings before tax","ebt","utilidad antes de impuestos"]},
+    {"id":"income_tax","name":"Income tax","group":"below","kind":"line","synonyms":["income tax","income taxes","tax","taxes","corporation tax","provision for income taxes","impuestos","isr"]},
+    {"id":"net_income","name":"Net income","group":"profit","kind":"total","synonyms":["net income","net profit","net loss","net income loss","net profit loss","profit after tax","bottom line","utilidad neta","resultado neto","perdida neta"]},
+
+    {"id":"cash_balance","name":"Cash balance","group":"kpi","kind":"money","synonyms":["cash","cash balance","ending cash","closing cash","cash at end of period","cash in bank","bank balance","cash on hand","saldo en bancos","caja y bancos","efectivo"]},
+    {"id":"arr","name":"ARR","group":"kpi","kind":"money","synonyms":["arr","annual recurring revenue","ending arr"]},
+    {"id":"mrr","name":"MRR","group":"kpi","kind":"money","synonyms":["mrr","monthly recurring revenue","ending mrr"]},
+    {"id":"headcount","name":"Headcount","group":"kpi","kind":"count","synonyms":["headcount","employees","number of employees","fte","ftes","team size","empleados","plantilla"]},
+    {"id":"customers","name":"Customers","group":"kpi","kind":"count","synonyms":["customers","number of customers","active customers","total customers","paying customers","clientes","clientes activos"]}
+  ],
+  "sections": {
+    "revenue":["revenue","revenues","income","sales","turnover","ingresos","ventas"],
+    "cogs":["cogs","cost of goods sold","cost of sales","cost of revenue","direct costs","costo de ventas","coste de ventas"],
+    "opex":["operating expenses","opex","expenses","overheads","operating costs","gastos operativos","gastos de operacion","gastos"],
+    "opex_sales_marketing":["sales and marketing","marketing","selling expenses","gastos de venta"],
+    "opex_rnd":["research and development","r and d","product and engineering","engineering","product development"],
+    "opex_general_admin":["general and administrative","g and a","administration","administrative expenses","gastos administrativos"],
+    "below":["other income and expenses","other income expense","non operating","below the line","otros ingresos y gastos"],
+    "kpi":["kpis","kpi","key metrics","metrics","operating metrics","other metrics","indicadores"]
+  }
+}

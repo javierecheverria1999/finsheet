@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+out/
+results/
+my-files/*
+!my-files/README.md
+bench/data/
+.env
+.DS_Store
+# never commit real financials
+*.xlsx
+*.xls
+# the invented example company
+!demo/company/*.xlsx

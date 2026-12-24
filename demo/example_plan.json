@@ -1,0 +1,215 @@
+{
+  "summary": "These files record Brightwater Coffee's sales, costs, purchase orders and staff hours, and feed a monthly management report. Reported operating profit looks too high in two months: March shows 41,919.04 but the costs file supports 40,710.43, and February shows 39,473.88 but the costs file supports 38,833.88. Fix those first, then stop copying figures between files by hand, which is how the February gap could arise.",
+  "reports": [
+    {
+      "name": "sales",
+      "purpose": "Lists each month's orders and totals sales by region. Probably kept by whoever handles orders; it supplies the sales figures in the management report.",
+      "monthly_steps": [
+        "Start a new file for the month and enter or paste the orders",
+        "Check that the net sales formula reaches the last order",
+        "Pass the four regional totals to the management report"
+      ]
+    },
+    {
+      "name": "costs",
+      "purpose": "Lists supplier costs, converts euros to dollars and totals them by category. Probably kept by whoever does the books; it supplies the cost figures in the management report.",
+      "monthly_steps": [
+        "Start a new file for the month and enter or paste the costs",
+        "Check that the dollar formula, with its fixed 1.08 rate, reaches the last row",
+        "Pass the eight category totals to the management report"
+      ]
+    },
+    {
+      "name": "management report",
+      "purpose": "Compares actual sales, costs and profit with budget, and shows cash and new customers. Probably read by the owner and managers to make decisions.",
+      "monthly_steps": [
+        "Wait until sales and costs are finished",
+        "Paste four regional sales figures into Sales data",
+        "Paste eight cost figures into Cost data",
+        "Type refunds, cash at bank and new customers",
+        "Update the month name and the sales budget"
+      ]
+    },
+    {
+      "name": "staff rota",
+      "purpose": "Records weekly hours per person and works out the cost of those hours. Probably used by the shift manager.",
+      "monthly_steps": [
+        "Start a new file for the month",
+        "Type each person's hours for four weeks",
+        "Check pay rates on the Staff sheet"
+      ]
+    },
+    {
+      "name": "purchase orders",
+      "purpose": "Tracks orders placed with suppliers, who placed them and their status, with a total for each supplier. Probably used by the people who buy and pay.",
+      "monthly_steps": [
+        "Add new orders, typing the supplier name",
+        "Update each order's status",
+        "Add any new supplier to By supplier by hand"
+      ]
+    },
+    {
+      "name": "supplier list",
+      "purpose": "The reference list of suppliers, with category, payment days and contact. Probably used when ordering and paying.",
+      "monthly_steps": [
+        "Add or change suppliers when needed"
+      ]
+    }
+  ],
+  "improvements": [
+    {
+      "title": "Correct March marketing in the management report",
+      "why": "March marketing is typed in as 6,500, while the pasted cost data says 7,708.61. January and February used the cost data. Correcting it moves March operating profit from 41,919.04 to 40,710.43, and operating costs from 33.54 over budget to 1,242.15 over budget.",
+      "how": "In management_report_2025-03.xlsx › Report!B12, put back the formula ='Cost data'!B8. If 6,500 was a deliberate adjustment, show it on its own labelled line instead. Do not carry the typed number into next month's file.",
+      "kind": "correct",
+      "effort": "minutes",
+      "findings": [
+        "F1"
+      ],
+      "evidence": [
+        "management_report_2025-03.xlsx › Report!B12",
+        "management_report_2025-03.xlsx › Cost data!B8",
+        "costs_2025-03.xlsx › By category!B8",
+        "management_report_2025-03.xlsx › Report!B17"
+      ]
+    },
+    {
+      "title": "Update February freight in the management report",
+      "why": "The February report shows freight of 3,369.64, but the costs file now says 4,009.64. Using the current figure moves operating profit from 39,473.88 to 38,833.88 and gross margin from 0.775 to 0.7695. Freight goes from 630.36 under budget to 9.64 over.",
+      "how": "Check that the freight rows in the February ledger are right. Then set management_report_2025-02.xlsx › Cost data!B6 to 4,009.64 and tell anyone who received the earlier report.",
+      "kind": "correct",
+      "effort": "minutes",
+      "findings": [
+        "F5"
+      ],
+      "evidence": [
+        "management_report_2025-02.xlsx › Cost data!B6",
+        "costs_2025-02.xlsx › By category!B6",
+        "management_report_2025-02.xlsx › Report!B17"
+      ]
+    },
+    {
+      "title": "Include insurance in total costs",
+      "why": "Total costs stops one row short and leaves out insurance in all three months. March shows 81,784.52 instead of 83,805.36, February 74,966.52 instead of 76,808.33, and January 69,897.54 instead of 71,653.70. The management report adds insurance separately, so its profit is not affected.",
+      "how": "In By category!B12 of each costs file, change =SUM(B4:B10) to =SUM(B4:B11). Correct the file you copy for new months too.",
+      "kind": "correct",
+      "effort": "minutes",
+      "findings": [
+        "F4"
+      ],
+      "evidence": [
+        "costs_2025-01.xlsx › By category!B12",
+        "costs_2025-02.xlsx › By category!B12",
+        "costs_2025-03.xlsx › By category!B12",
+        "costs_2025-03.xlsx › By category!B11"
+      ]
+    },
+    {
+      "title": "Make the marketing variance read like the other cost lines",
+      "why": "Every other cost line shows actual minus budget, so a plus means overspent. Marketing is the other way round. March shows 3,000, which reads as an overspend but is an underspend; on the same basis as the other lines it would be -3,000 before the marketing figure itself is corrected.",
+      "how": "In Report!D12 of all three management reports, change =C12-B12 to =B12-C12. Add a short note under the table: on cost lines, plus means over budget.",
+      "kind": "correct",
+      "effort": "minutes",
+      "findings": [
+        "F3"
+      ],
+      "evidence": [
+        "management_report_2025-01.xlsx › Report!D12",
+        "management_report_2025-02.xlsx › Report!D12",
+        "management_report_2025-03.xlsx › Report!D12",
+        "management_report_2025-03.xlsx › Report!D11"
+      ]
+    },
+    {
+      "title": "Make supplier totals catch every order",
+      "why": "By supplier only counts names that match its own list exactly. Two orders spelled Nordik Freight (3,041.45 and 3,733.32) and two for Quickprint Signs (1,125.73 and 1,243.70) are in none of its rows. The total of 143,450.96 adds only those rows, so it is too low, and Nordic Freight's 13,883.06 is probably too low as well.",
+      "how": "Once confirmed as the same supplier, change Nordik to Nordic in Orders!C19 and C37. If Quickprint Signs is approved, add it to the supplier list and as a row in By supplier, inside the total. Make the Supplier column in Orders a drop-down of approved names. Add a check that By supplier's total equals the sum of all orders.",
+      "kind": "standardise",
+      "effort": "hours",
+      "findings": [
+        "F10",
+        "F11"
+      ],
+      "evidence": [
+        "purchase_orders.xlsx › Orders!C19",
+        "purchase_orders.xlsx › Orders!C37",
+        "purchase_orders.xlsx › Orders!C24",
+        "purchase_orders.xlsx › Orders!C43",
+        "purchase_orders.xlsx › By supplier!B6",
+        "purchase_orders.xlsx › By supplier!B15",
+        "supplier_list.xlsx › Suppliers!A6"
+      ]
+    },
+    {
+      "title": "Stop pasting sales and cost figures into the management report",
+      "why": "Each month someone copies eight cost figures and four sales figures by hand. If a source file changes afterwards, the report does not follow. February freight is out of step in just this way: 3,369.64 in the report against 4,009.64 in the costs file.",
+      "how": "Use the Python pipeline finsheet already generates to read the sales and costs files and fill the report. Make the corrections above first, so old mistakes are not repeated. Run it next to the manual report for one month and compare, then rerun it whenever a source file changes. Refunds, cash, new customers and budgets still need a person to enter them.",
+      "kind": "automate",
+      "effort": "hours",
+      "findings": [
+        "F7",
+        "F8"
+      ],
+      "evidence": [
+        "management_report_2025-03.xlsx › Cost data!B4:B11",
+        "costs_2025-03.xlsx › By category!B4:B11",
+        "management_report_2025-03.xlsx › Sales data!B4:B7",
+        "sales_2025-03.xlsx › Summary!B4:B7"
+      ]
+    },
+    {
+      "title": "Use one meaning for net sales",
+      "why": "March net sales is 126,839.68 in the sales file but 124,515.79 in the management report. The report takes off refunds and the sales file does not. Two people could quote different figures and both believe they are right.",
+      "how": "Keep net sales for the figure after refunds. In the sales file and the report's Sales data sheet, rename the figure to Sales before refunds, and use the same name for the report's Gross sales line. Update any pipeline labels at the same time.",
+      "kind": "standardise",
+      "effort": "minutes",
+      "findings": [
+        "F9"
+      ],
+      "evidence": [
+        "sales_2025-03.xlsx › Summary!B8",
+        "management_report_2025-03.xlsx › Report!B6",
+        "management_report_2025-03.xlsx › Report!B4",
+        "management_report_2025-03.xlsx › Sales data!B3"
+      ]
+    },
+    {
+      "title": "Put the euro rate in one visible cell",
+      "why": "The rate of 1.08 is typed inside 54 formulas in the March ledger and has not changed in three months. If the real rate moves, dollar costs and profit will be off with no visible sign.",
+      "how": "Add a labelled cell for the month's euro rate, with its date and source, on a small Settings sheet in the costs file. Point every Amount USD formula to it, and make checking it a monthly step.",
+      "kind": "standardise",
+      "effort": "minutes",
+      "findings": [
+        "F12"
+      ],
+      "evidence": [
+        "costs_2025-03.xlsx › Ledger!F55",
+        "costs_2025-02.xlsx › Ledger!F2"
+      ]
+    },
+    {
+      "title": "Show a clear message when there are no new customers",
+      "why": "February's report shows #DIV/0! for sales per new customer because new customers is 0. It looks broken, and hides whether there were none or the number was never entered.",
+      "how": "Confirm February's number first. Then use =IF(B20=0,\"n/a\",B6/B20) in Report!B21, and leave B20 marked as missing when the number is not known.",
+      "kind": "correct",
+      "effort": "minutes",
+      "findings": [
+        "F6"
+      ],
+      "evidence": [
+        "management_report_2025-02.xlsx › Report!B21",
+        "management_report_2025-02.xlsx › Report!B20"
+      ]
+    }
+  ],
+  "questions": [
+    "Was March marketing of 6,500 typed on purpose, for example to leave out a disputed bill? The cost data says 7,708.61.",
+    "Did Dev Patel get a pay rise in March? The rota uses a typed rate of 19, but the Staff sheet says 17.5. If it is a rise, update the Staff sheet and restore the lookup. If not, his March cost falls from 3,040 to 2,800 and the rota total from 24,366 to 24,126.",
+    "Why did February freight change after the report was made: a late bill or a correction? Is 4,009.64 final?",
+    "Were there really no new customers in February, or was the number not entered?",
+    "Is Nordik Freight the same company as Nordic Freight, and is Quickprint Signs an approved supplier?",
+    "Is 1.08 an agreed fixed euro rate, or should it be updated each month?",
+    "Should the rota cost tie in with salaries in the ledger? March shows 24,366 in the rota and 34,831.29 in the ledger. The gap may be normal, for example taxes or staff not on the rota.",
+    "Does anyone still use the Old targets 2023 sheet? No formula refers to it, so it could be removed from new reports."
+  ]
+}
