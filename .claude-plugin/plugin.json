@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "finsheet",
+  "version": "0.1.0",
+  "description": "Finds what's wrong in a folder of Excel files, proposes fixes on a local page, and makes the approved ones in copies.",
+  "author": {
+    "name": "finsheet contributors",
+    "url": "https://github.com/javierecheverria1999/finsheet"
+  },
+  "homepage": "https://github.com/javierecheverria1999/finsheet",
+  "repository": "https://github.com/javierecheverria1999/finsheet",
+  "license": "MIT",
+  "keywords": [
+    "excel",
+    "spreadsheets",
+    "xlsx",
+    "finance",
+    "reports"
+  ],
+  "skills": [
+    "./.claude/skills/"
+  ],
+  "network": {
+    "hosts": [
+      "pypi.org",
+      "files.pythonhosted.org"
+    ]
+  }
+}

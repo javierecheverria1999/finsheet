@@ -1,0 +1,14 @@
+name: An idea, or something that was confusing
+description: Including a sentence that you had to read twice
+labels: [idea]
+body:
+  - type: textarea
+    id: situation
+    attributes:
+      label: What were you trying to do?
+      description: The job, rather than the feature. Who does it, how often, and with which files?
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would have helped?

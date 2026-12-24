@@ -17,6 +17,7 @@ import threading
 import time
 import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from socketserver import TCPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -371,13 +372,20 @@ class Handler(BaseHTTPRequestHandler):
         self._send(404, {"error": "Not found"})
 
 
+class Server(ThreadingHTTPServer):
+    def server_bind(self):
+        """Python's own version also looks up the computer's name, which nothing here uses and which took 35 seconds on one Mac."""
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
+
+
 def run(folder, results, port=0):
     """Serve until stopped or left alone. Writes the address and key to results/.server.json."""
     results = Path(results).resolve()
     results.mkdir(parents=True, exist_ok=True)
     app, key = App(folder, results), secrets.token_urlsafe(24)
     handler = type("LocalHandler", (Handler,), {"app": app, "key": key})
-    server = ThreadingHTTPServer(("127.0.0.1", port), handler)
+    server = Server(("127.0.0.1", port), handler)
     server.daemon_threads = True
     info, tmp = results / ".server.json", results / ".server.tmp"
     tmp.unlink(missing_ok=True)

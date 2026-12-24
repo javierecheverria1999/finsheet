@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A security problem
+    url: https://github.com/javierecheverria1999/finsheet/security/advisories/new
+    about: Please report it here, privately, and not as an issue.

@@ -1,0 +1,16 @@
+{
+  "name": "finsheet",
+  "description": "finsheet for Claude Code: check, fix and understand everyday Excel files.",
+  "owner": {
+    "name": "finsheet contributors",
+    "url": "https://github.com/javierecheverria1999/finsheet"
+  },
+  "plugins": [
+    {
+      "name": "finsheet",
+      "source": "./",
+      "description": "Say \"check my Excel files\" in any folder. Originals are never changed.",
+      "category": "productivity"
+    }
+  ]
+}
