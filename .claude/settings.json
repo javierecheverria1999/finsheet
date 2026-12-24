@@ -1,6 +1,13 @@
 {
   "permissions": {
-    "allow": ["Bash(./finsheet)", "Bash(./finsheet *)", "Edit(/results/**)"],
+    "allow": [
+      "Skill(check-my-files)",
+      "Bash(./finsheet *)",
+      "PowerShell(./finsheet *)",
+      "PowerShell(.\\finsheet *)",
+      "PowerShell(.\\finsheet.cmd *)",
+      "Edit(/results/**)"
+    ],
     "deny": ["Edit(**/*.xlsx)", "Edit(**/*.xlsm)", "Edit(**/*.xls)"]
   }
 }

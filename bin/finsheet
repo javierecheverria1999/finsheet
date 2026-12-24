@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Finds Python and hands over to launch.py. For Mac, Linux and Git Bash on Windows; finsheet.ps1 and finsheet.cmd do the same there.
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd) || exit 1
+skip=''
+IFS=$'\n'
+# shellcheck disable=SC2207
+places=($(type -ap python3 python py python3.{15,14,13,12,11,10,9}))
+unset IFS
+shopt -s nullglob
+case $OSTYPE in
+  msys* | cygwin*)
+    # Git Bash rewrites anything that looks like a path, which spoils formulas such as =B4/C4. Convert only real paths.
+    export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'
+    here=$(cygpath -m "$here")
+    args=()
+    for a in "$@"; do
+      case $a in /[A-Za-z]/* | /tmp/*) a=$(cygpath -m "$a") ;; esac
+      args+=("$a")
+    done
+    set -- "${args[@]}"
+    user=$(cygpath -u "${LOCALAPPDATA:-C:/}") all=$(cygpath -u "${PROGRAMFILES:-C:/Program Files}")
+    places+=("$user"/Programs/Python/Python3*/python.exe "$user"/Python/bin/python.exe "$all"/Python3*/python.exe) ;;
+  darwin*)
+    # Without Apple's developer tools, /usr/bin/python3 only opens a window that offers to install them.
+    xcode-select -p >/dev/null 2>&1 || skip=/usr/bin/python3
+    places+=(/usr/local/bin/python3 /opt/homebrew/bin/python3) ;;
+esac
+# On Windows, "python" can be a stand-in that only points to the Microsoft Store, so each one has to prove itself.
+for p in "${places[@]}"; do
+  if [ "$p" != "$skip" ] && "$p" -c 'import sys; sys.exit(sys.version_info < (3, 9))' >/dev/null 2>&1; then
+    exec "$p" "$here/launch.py" "$@"
+  fi
+done
+echo "Python 3.9 or newer is needed. Get it from https://www.python.org/downloads/ and try again." >&2
+exit 1

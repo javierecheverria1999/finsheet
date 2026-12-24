@@ -1,0 +1,9 @@
+* text=auto
+*.xlsx binary
+*.png binary
+# Each shell only reads its own kind of line ending, whatever the computer it is copied on.
+finsheet text eol=lf
+*.sh text eol=lf
+*.cmd text eol=crlf
+# launch.py checks this file by its contents.
+requirements.txt text eol=lf
