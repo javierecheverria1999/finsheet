@@ -1,0 +1,14 @@
+name: A missing Excel function
+description: finsheet lists a formula as not translated
+labels: [function]
+body:
+  - type: input
+    id: name
+    attributes: { label: The function, placeholder: XLOOKUP }
+    validations: { required: true }
+  - type: textarea
+    id: examples
+    attributes:
+      label: Formulas you use it in, and what Excel gives
+      description: Use invented values. Two or three examples, with an odd case such as empty cells or text, help the most.
+    validations: { required: true }

@@ -1,0 +1,35 @@
+name: A wrong number
+description: finsheet shows a figure that Excel does not, or changed something it should not have
+labels: [wrong number]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is the most important kind of report. **Everyone can read what you write here, so do not attach your file or paste real figures.**
+        The formula and made-up numbers are enough. The best report is a new workbook with three or four invented cells that shows the same thing.
+  - type: textarea
+    id: formula
+    attributes:
+      label: The formula
+      description: As Excel shows it, with names changed if they give something away.
+      placeholder: =SUMIFS(C2:C40, A2:A40, "Rent", B2:B40, ">="&E1)
+    validations: { required: true }
+  - type: textarea
+    id: values
+    attributes:
+      label: Made-up values for the cells it uses
+      description: Say which are text, dates or empty. Those are the usual cause.
+    validations: { required: true }
+  - type: input
+    id: excel
+    attributes: { label: What Excel gives }
+    validations: { required: true }
+  - type: input
+    id: finsheet
+    attributes: { label: What finsheet gives }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Your computer
+      placeholder: Windows 11, Excel 365 in German, finsheet 0.1.0

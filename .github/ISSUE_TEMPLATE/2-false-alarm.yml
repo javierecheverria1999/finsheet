@@ -1,0 +1,30 @@
+name: A false alarm, or a problem it missed
+description: It reported something that is fine, or said nothing about something that is wrong
+labels: [findings]
+body:
+  - type: markdown
+    attributes:
+      value: "**Everyone can read what you write here.** Describe the layout with invented names and numbers. Do not attach your file."
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Which one
+      options: [It reported something that is fine, It missed something that is wrong]
+    validations: { required: true }
+  - type: textarea
+    id: text
+    attributes:
+      label: What it said, or should have said
+    validations: { required: true }
+  - type: textarea
+    id: layout
+    attributes:
+      label: How that part of the sheet is laid out
+      description: A few invented rows are enough. Include the formulas.
+      render: text
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes:
+      label: How a person can tell
+      description: What shows you that it is fine, or wrong? This is what the code needs to learn.

@@ -1,0 +1,9 @@
+# Once a month, propose newer versions of what this project uses. Security fixes come at once.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+  - package-ecosystem: pip
+    directory: /
+    schedule: { interval: monthly }
